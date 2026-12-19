@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jwtaudit"
+dynamic = ["version"]
+description = "Decode a JSON Web Token and report security weaknesses (alg:none, weak HMAC secret, expiry, sensitive claims)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "DaLvEn-Al-Qahtani" }]
+keywords = ["security", "jwt", "json-web-token", "appsec", "audit", "authentication"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+
+[project.urls]
+Homepage = "https://github.com/DaLvEn-Al-Qahtani/jwtaudit"
+
+[project.scripts]
+jwtaudit = "jwtaudit.cli:main"
+
+[tool.setuptools]
+packages = ["jwtaudit"]
+
+[tool.setuptools.dynamic]
+version = { attr = "jwtaudit.__version__" }
